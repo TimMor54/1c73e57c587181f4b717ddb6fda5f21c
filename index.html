@@ -1,0 +1,777 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Климат (8)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1c73e57c-5871-81f4-b717-ddb6fda5f21c" class="page sans"><header><img class="page-cover-image" src="4.jpg" style="object-position:center 39.76%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="thermometer-measure-temp.svg"/></div><h1 class="page-title" dir="auto">Климат (8)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ae-892a-c9316ed52074" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815c-bfa8-fb034c0d057e" class=""><strong><span style="border-bottom:0.05em solid">Климат </span></strong>- многолетний режим погоды, характерный для данной территории</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8136-be0f-ea7fbf22a102" class=""><strong><span style="border-bottom:0.05em solid">Основные климатообразующие факторы:</span></strong></p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e7-bb60-c31b8304defb" class="bulleted-list"><li style="list-style-type:disc">Широта местности (количество получаемой солнечной радиации)</li></ul></div><div style="display:contents" dir="auto"><ul id="25a3e57c-5871-80ff-bb30-ccee5f95a8fc" class="bulleted-list"><li style="list-style-type:disc">Удалённость от океанов (континентальность)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81d3-906b-da9f571cd166" class="bulleted-list"><li style="list-style-type:disc">Постоянные и сезонные ветры</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e3-9228-df81e85cf35d" class="bulleted-list"><li style="list-style-type:disc">Океанические течения</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ae-bd39-d04e0c78c149" class="bulleted-list"><li style="list-style-type:disc">Высота над уровнем моря и орография</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-818a-98d0-db3e8949953f" class="bulleted-list"><li style="list-style-type:disc">Подстилающая поверхность (альбедо и др.)</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8196-9301-f87afe55d74c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8155-8a4e-f8264da1cafe" class=""><strong><span style="border-bottom:0.05em solid">Ликбез про солнечную радиацию:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81fd-a612-ff05ab1cfd37" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Солнечная радиация</span></strong> - излучение Солнцем энергии (тепла и света). Измеряется в килокалориях или джоулях.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8139-bfa5-e09cb6aa907a" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Прямая с.р.</span></strong> - та, которая напрямую доходит до поверхности Земли</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81a2-ad90-e3f8fc7e4472" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Рассеянная с.р.</span></strong> - та, которая доходит до поверхности Земли после рассеяния в атмосфере (в частности, от облаков)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81a8-839c-def1aef0ff65" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">Суммарная с.р.</span></strong> = Прямая + Рассеянная</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81a1-8182-c2d853698f59" class="numbered-list" start="5"><li><strong><span style="border-bottom:0.05em solid">Отражённая с.р.</span></strong> - отразившаяся от поверхности Земли</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8186-8d38-cac1d4ef5cf5" class="numbered-list" start="6"><li><strong><span style="border-bottom:0.05em solid">Поглощенная с.р</span></strong>. - поглощенная этой поверхностью</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8109-a889-de9818ef3d36" class="numbered-list" start="7"><li>Суммарная с.р. = Отраженная + Поглощенная</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-815c-8735-d5f71d52741d" class="numbered-list" start="8"><li><strong><span style="border-bottom:0.05em solid">Альбедо</span></strong> = Отраженная/Суммарная * 100%</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81bd-8fa9-f872c1bbfb5c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d9-8d7b-e717af349a56" class=""><strong><span style="border-bottom:0.05em solid">Ликбез про испарение и испаряемость</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b4-a8cd-ce7b01489c62" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Испаряемость</span></strong> - максимальное количество влаги, которое может испариться с поверхности при данных атмосферных условиях</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81ef-8608-e7a085a697b6" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Испарение</span></strong> - то, сколько испаряется фактически (не может превышать годовое количество осадков)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8194-b1ab-d1db058921a0" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Коэффициент увлажнения</span></strong> = Кол-во осадков/Испаряемость (среднегодовые значения)</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816d-8c17-e6c13132ed52" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f9-909a-f1ee5911c2fb" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-8137-9d33-e215a7101566" class="">1. Циркуляция атмосферы и океанических вод</h3></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8157-943f-c54f8908f1ed" class=""><strong><span style="border-bottom:0.05em solid">Глобальная циркуляция атмосферы:</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8173-a360-d12bb3d09f71" class="image" style="text-align:left"><a href="Untitled.png"><img style="width:480px" src="Untitled.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8161-8fc2-f0a8b784af38" class="">Вблизи тропиков, а также на полюсах - области повышенного давления, а на экваторе и в умеренных широтах - пониженного.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-814a-a4cf-c50fe2551d5f" class="">Ветры всегда дуют из областей высокого давления в области низкого.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8119-b51f-e1f3b1bf8195" class="">От тропиков к экватору дуют постоянные ветры, именуемые <strong><span style="border-bottom:0.05em solid">пассатами</span></strong>. Механизм следующий - ицз-за того, что экваториальные широты сильнее всего нагреваются Солнцем, тёплый воздух там поднимается в верхние слои тропосферы, далее растекается в направлении тропиков, где остывает ⇒ опускается и устремляется обратно. Таким образом, между 30° (как северной, так и южной широты) и экватором<strong> </strong>образуется ячейка замкнутой циркуляции атмосферы, которую называют <strong><span style="border-bottom:0.05em solid">Ячейкой Хэдли (Гадлея)</span></strong>. Вблизи экватора, между двумя ячейками Хэдли, там, где сходятся пассаты, формируется <strong><span style="border-bottom:0.05em solid">Внутритропическая зона конвергенции пассатов</span></strong>. В северном полушарии пассаты являются северо-восточными ветрами, а в южном - юго-восточными. казалось бы, они должны дуть субмеридианально, но их отклоняет <strong><span style="border-bottom:0.05em solid">сила Кориолиса.</span></strong></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c0-8f42-ed00c5867e9e" class=""><strong><span style="border-bottom:0.05em solid">Сила Кориолиса</span></strong> - одна из сил инерции, действующая на движущийся во вращающейся системе объект, и направленная перпендикулярно вектору его движения в строго определенном направлении. В северном полушарии стремится отклонить любой движущийся объект/поток <span style="border-bottom:0.05em solid">вправо</span>, а в южном - <span style="border-bottom:0.05em solid">влево</span>.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8162-b8d4-dec7ae8ad3fc" class="">Широты, близкие к 30° (в обоих полушариях) называются <strong><span style="border-bottom:0.05em solid">конскими (лошадиными) широтами</span></strong>, так как в области высокого давления (тропический антициклон) часто возникают штили, и мореплаватели, застревая там, выбрасывали за борт лошадей, которых везли из Европы в Новый Свет (лошадей надо было поить, а воды не хватало).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-813e-81bc-d77edf3e61e5" class="">Аналогично, от тропиков к умеренным широтам дуют постоянные ветры, называемые <strong><span style="border-bottom:0.05em solid">западным переносом</span></strong>. Ячейка, формируемая между 30° и 60° широты называется <strong><span style="border-bottom:0.05em solid">Ячейкой Феррела</span></strong>.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8126-bfc7-fae12bd02ae1" class="">Аналогично, между полюсом и 60° широты<strong> </strong>формируется <strong><span style="border-bottom:0.05em solid">Полярная ячейка</span></strong>.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ba-a0a3-e03562e240bc" class="">(Ячейки каждого типа на земле две, по одной на каждое полушарие)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81af-8834-ceaa57cc9f2a" class="">Границы ячеек не строго субширотные, они могут искажаться за счёт местных эффектов.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8114-94bd-de060dd8f5c5" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ef-996b-efb6e944e041" class="">В целом, в относительно тёплых областях воздух поднимается и образуется область низкого давления. И наоборот. Поэтому, можно, несколько утрируя и обобщая, сказать, что <strong>ветер дует оттуда, где холоднее, туда где теплее</strong>. Зимой над океанами в умеренных и приполярных широтах значительно теплее, чем над большими массивами суши, а летом наоборот (так как вода имеет огромную теплоемкость и нагревается/остывает значительно медленнее, чем суша). Ночью над морем также гораздо теплее, чем над сушей, а днём наоборот. Этим объясняются такие явления, как бризы и муссоны, а также неоднородность распределения давления на поверхности Земли, меняющаяся в зависимости от времени года.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a6-8496-d69d5d3f977e" class=""><strong><span style="border-bottom:0.05em solid">Бриз</span></strong> - местный прибрежный ветер, который днем дует с моря, а ночью с суши.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8147-a182-d17326db9f69" class=""><strong><span style="border-bottom:0.05em solid">Муссон</span></strong> - ветры, характерные для восточных побережий материков  в северном полушарии, меняющие направление два раза в год. Зимой дуют с суши, а летом с моря</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8107-b00e-ec87d297331f" class="">Ниже приведены карты распределения атмосферного давления по поверхности земли в январе и в июле:</p></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-81c0-b26d-cc8d6f480960" class="column-list"><div style="display:contents" dir="auto"><div id="1c73e57c-5871-81aa-8343-e33ef62f7a37" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-816f-9a71-f438cd61ed69" class="image"><a href="Untitled%201.png"><img style="width:697.5288696289062px" src="Untitled%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f9-a851-e7d46edb5b12" class="">В январе в северном полушарии зима:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8168-adbb-ff7bd01b838d" class="bulleted-list"><li style="list-style-type:disc"> Азиатский, Гренландский, Канадский и Североамериканский максимумы (над сушей)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8140-bc27-c8c4d4029de4" class="bulleted-list"><li style="list-style-type:disc">Исландский и Алеутский минимумы (над океанами)</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ac-9be0-c10f195e9247" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-8137-83d1-ebfaafcb0cb4" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81e3-9362-e735926fdde8" class="image"><a href="Untitled%202.png"><img style="width:755.6538696289062px" src="Untitled%202.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-817d-8365-d2d0e28f9bf2" class="">В июле в северном полушарии лето:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-812a-8a8c-fb03680d648a" class="bulleted-list"><li style="list-style-type:disc">Североатлантический и Северо-тихоокеанский максимумы (над океанами)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8116-9a17-fa62b704bcee" class="bulleted-list"><li style="list-style-type:disc">Южно-азиатский и Североамериканский минимумы (над сушей)</li></ul></div></div></div></div></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c7-b631-c69b06644faf" class="">В южном полушарии в умеренных широтах очень мало суши, поэтому сезонной смены распределения давления практически не происходит. Там существует постоянный ярко выраженный Антарктический пояс низкого давления, а также максимумы давления над океанами в конских широтах (Южно-атлантический, Южно-тихоокеанский и Южно-индийский). Также практически никаких сезонных изменений давления нет вблизи экватора, так как там Солнце практически одинаково нагревает поверхность в течение всего года.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81da-b814-ff19bf38d86a" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8102-b9a5-c02babde4a2d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-811b-ae11-e0dfc399e772" class=""><strong><span style="border-bottom:0.05em solid">Циркуляция океанических вод</span></strong></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ee-a4b0-c9b243cc3f58" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ae-80b2-fa197a93eec7" class=""><strong><span style="border-bottom:0.05em solid">Морские течения</span></strong> - постоянные или периодические потоки в толще мирового океана. Бывают ветровыми (обусловленными постоянными ветрами) и плотностными.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810b-9272-fc3c4eca181e" class=""><strong><span style="border-bottom:0.05em solid">Свердруп</span></strong> - единица измерения расхода морского течения</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e3-9a2d-fbe5e66c0e40" class="">Сильнейшие ветровые течения - Северное и Южное Пассатные, а также течение Западных Ветров (или Циркумполярное) (вокруг Антарктиды, крупнейшее по расходу воду течение в мире)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-817c-9875-fa93054e656f" class="">Сила Кориолиса приводит к образованию замкнутых морских течений, направленных по часовой стрелке в северном полушарии и против часовой в южном.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-812e-a6e3-d8773af1577a" class="">Основных ячеек циркуляции пять:</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81ac-9a5a-efe2fff5c085" class="image" style="text-align:left"><a href="Untitled%203.png"><img style="width:576px" src="Untitled%203.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81de-8447-e8d30cac7222" class="">На границе южной и северной ячейки в Тихом и Атлантическом океанах (и там, и там пассатное течение направлено на запад) формируется <strong>экваториальное противотечение </strong>(направленное на восток)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d1-a59f-cabbf50d0df2" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f6-8a4d-e6363bf35968" class="">Общая карта морских течений выглядит так:</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81b6-8061-d65dc3a9833c" class="image"><a href="Untitled%204.png"><img style="width:948.727294921875px" src="Untitled%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8194-8249-d39e0c01134f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b9-9d69-eb3cb0aa97b6" class="">То, является течение холодным или теплым, определяется не по абсолютной, а по относительной температуре. То есть, в частности, течение будет являться теплым, если оно несет воды из более низких в более высокие широты, и холодным, если наоборот. Вспоминая ячейки циркуляции океанических вод, утрируя и обобщая, можно сделать вывод, <strong>что в тропических широтах у западных берегов материков течения холодные, а у восточных - теплые</strong>. Это особенно ярко выражено в южном полушарии, потому что там меньше суши ⇒ циркуляция в океанах более выражена.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8155-8c60-e2a61b92db4c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8196-b068-efc6d1888a92" class="">Течения сильно влияют на климат. И если их влияние на температуру очевидно (<strong>тёплые течения делают климат близлежащих областей теплее, холодные - наоборот</strong>), то механизм влияния течений на количество осадков более сложен. Всё дело в том, что при разной температуре воздух может вместить в себя разное количество водяного пара. Чем выше температура, тем больше. И если, оставляя количество пара в воздухе неизменным, достаточно сильно охладить его, то часть воды выпадет в осадок. Поэтому <strong>тёплые течения делают климат близлежащих областей влажным</strong>: воздух над теплой морской поверхностью (согретой течением) активно вбирает в себя водяной пар, а затем, когда он оказывается над более холодной сушей, часть воды выпадает в виде осадков. <strong>Если же течение холодное, климат прилежащих территорий будет засушливым</strong>. Именно поэтому на западных побережьях южных материков формируются области аридного климата (например, пустыни Атакама и Намиб)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a9-b7c1-e64ec96ea060" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819d-9831-ef11b27591b0" class="">Также, благодаря сложному механизму экмановского транспорта, основанном на эффекте Кориолиса, в областях холодных течений наблюдается <strong><span style="border-bottom:0.05em solid">апвеллинг</span></strong> (подъем воды с глубины океана на поверхность). Глубинные воды богаты биогенными элементами, что способствует бурному развитию фитопланктона в этих областях. Организмы на более высоких трофических уровнях тоже чувствуют себя прекрасно, поэтому зоны апвеллинга являются наиболее продуктивными рыболовными районами Мирового океана.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8191-879e-e7b75643e845" class=""><br/><strong><span style="border-bottom:0.05em solid">Течения, особенно сильно или необычно влияющие на климат отдельных регионов:</span></strong></p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8153-860d-e326124a372d" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Гольфстрим </span></strong>(а также его ответвление - Норвежское (Северо-Атлантическое) течение). Очень сильно смягчает климат Европы относительно регионов расположенных на той же широте, а также делает его очень влажным. Благодаря нему Мурманск - незамерзающий порт.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e6-ba01-c891da0c416e" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Сомалийское </span></strong>- течение, вызванное муссонными ветрами, меняет направление два раза в год в соответствии с муссоном. Летом течение северо-восточное (холодное), около побережья Сомали происходит подъем вод с глубины (апвеллинг), температура вод у поверхности при этом может опускаться ниже 20°C, зимой течение меняет направление на Западное. Это течение является единственной крупной системой апвеллинга, расположенной у западного побережья океана. А также оно формирует засушливый климат на полуострове Сомали и в его окрестностях.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8159-a334-d1eab03423d7" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Бенгельское </span></strong>- формирует обширную аридную зону на западном побережье южной Африки (пустыни Намиб, Калахари и близлежащие территории)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-813b-a2bf-cb2ba7338c7a" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Перуанское </span></strong>- формирует аридную зону на западном побережье Южной Америки (в частности, самая сухая на Земле пустыня Атакама). Также с Перуанским течением связано явление Эль-Ниньо (Южная осцилляция), оказывающее глобальное влияние на климат (<a href="https://ru.wikipedia.org/wiki/%D0%AD%D0%BB%D1%8C-%D0%9D%D0%B8%D0%BD%D1%8C%D0%BE">https://ru.wikipedia.org/wiki/Эль-Ниньо</a>)</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815b-9fde-d0dc0968f48a" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-819c-b146-f5769dfa6ce3" class="">2. Циклоны, антициклоны и фронты</h3></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-811d-ae21-e2a5b8200852" class=""><strong><span style="border-bottom:0.05em solid">Циклон</span></strong> - атмосферный вихрь, в центре которого находится область низкого давления, куда “стекаются ветры”. В северном полушарии всегда закручиваются против часовой стрелки, в южном наоборот (из-за силы Кориолиса). Циклон приносит осадки, низкое давление, зимой - оттепель, а летом - похолодание.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fd-a9b2-d0286532569f" class="">Различают два типа циклонов - <strong>внетропические</strong> и <strong>тропические (ураганы/тайфуны)</strong>. Тропические меньше по размеру, но в них больше барический градиент (скорость изменения давления от центра к краям) и, как следствие, они переносят больше энергии, порождая стихийные бедствия.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-812e-ad54-f5e0804b9ebf" class=""><strong><span style="border-bottom:0.05em solid">Антициклон</span></strong> - область высокого давления, откуда “растекаются” ветры. В северном полушарии закручиваются по часовой стрелке, в южном наоборот. Погода в антициклоне безоблачная, безветренная, безосадочная, летом - жара, зимой - заморозки (”Мороз и солнце; день чудесный”)</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8186-805a-d6e9817304d4" class="image" style="text-align:left"><a href="Untitled%205.png"><img style="width:432px" src="Untitled%205.png"/></a><figcaption>Схема циклонов и антициклонов для северного полушария</figcaption></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8148-9aa9-c7f988f9bb9f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b2-856b-f771f4faba25" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8180-b2a8-d3c82ca48226" class=""><strong><span style="border-bottom:0.05em solid">Воздушные массы</span></strong> - большие объёмы воздуха в тропосфере, характеризующиеся примерной однородностью (примерно одинаковыми показателями температуры и влажности) по горизонтали. В среднем, в.м. имеют линейные размеры в несколько сотен или тысяч километров.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8189-8031-f0d4556278b7" class=""><strong><span style="border-bottom:0.05em solid">Атмосферные фронты</span></strong> - переходные зоны в тропосфере между различными воздушными массами. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8130-849a-ecd10bcd057d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fe-989c-e633f2c849d7" class=""><strong><span style="border-bottom:0.05em solid">Виды атмосферных фронтов:</span></strong></p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-818a-99c4-c347c9fdc013" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Тёплые</span></strong><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81a9-8d85-ecd8051c5954" class="image"><a href="Untitled%206.png"><img style="width:384px" src="Untitled%206.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-814e-b996-d85a5245777f" class="">
+</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8121-94a0-d3d8002f6b46" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Холодные</span></strong><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81b2-b105-e0f69a67c0c1" class="image"><a href="Untitled%207.png"><img style="width:384px" src="Untitled%207.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f0-8a67-d42b0dc6ee9a" class="">
+</p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8135-a6a0-cdf2627ddc86" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Фронты окклюзии</span></strong> (окклюзия - смыкание тёплого и холодного фронтов)</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c8-8627-f034b9c17b9c" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-810f-b5f4-c4fb3e5690e2" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Стационарные</span></strong> (статичные или медленно движущиеся фронты, образующиеся между двумя областями высокого давления)</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816a-9c6e-cd581f2c2bcf" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81f8-9705-f5b0f8d0756e" class="image" style="text-align:left"><a href="Untitled%208.png"><img style="width:672px" src="Untitled%208.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815f-aa1b-c91aaadb4f93" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d9-a19d-d59cf8a30aff" class=""><strong><span style="border-bottom:0.05em solid">Климатические фронты</span></strong> - среднее положение атмосферных фронтов определенного типа. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815c-a967-de27be1d8466" class="">Основными климатическими фронтами являются:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8199-ac33-e3edfd75f6e9" class="bulleted-list"><li style="list-style-type:disc">Арктический и антарктический (граница АВМ и УВМ)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a4-8828-f5436a1a083f" class="bulleted-list"><li style="list-style-type:disc">Полярный (граница УВМ и ТВМ. На них формируются циклоны умеренных широт)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8102-86a0-dfb4ce00e0cc" class="bulleted-list"><li style="list-style-type:disc">Тропический (Граница ТВМ и ЭВМ. На них формируются тропические циклоны)<div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e4-aaef-ed8017f988d4" class=""><em>*АВМ, УВМ, ТВМ и ЭВМ - а(нта)рктические, умеренные, тропические и экваториальные воздушные массы соответственно</em></p></div></li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8143-82ee-dcd28e927827" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8182-8a4a-c524b8c2a843" class="">Каждый из климатических фронтов зимой смещается ближе к экватору, а летом - ближе к полюсам.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816f-a099-d0b3f30a600f" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-8147-b9da-f1d726379916" class="">3. Влияние подстилающей поверхности и рельефа на климат</h3></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8157-9db9-d55be382e6b3" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Альбедо поверхности</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a8-8a00-d7736be814a2" class=""><strong><span style="border-bottom:0.05em solid">Альбедо</span></strong> - доля отраженной солнечной радиации относительно суммарной. Чем оно выше, тем слабее Солнце нагревает поверхность. Выше всего альбедо у льда и снега. Выше всего - у хвойных лесов и у водной поверхности.</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-819d-9532-e0ede7199200" class="image"><a href="Untitled%209.png"><img style="width:423.0000305175781px" src="Untitled%209.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8159-9637-e87d3d1fa082" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8102-b505-eaa73732357d" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Теплоёмкость</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8136-98c6-fa3cf47021b8" class="">У воды теплоемкость ГОРАЗДО выше, чем у любых горных пород, а потому вода под действием солнечной радиации гораздо медленнее нагревается, зато потом гораздо медленнее остывает, долго отдавая в атмосферу тепло. Из-за этого прибрежное положение оказывает смягчающее влияние на климат (уменьшает годовую амплитуду температур).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8195-b6a7-f720f306a825" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d7-be15-e827ed42240e" class="">Говоря о меньшем масштабе, можно упомянуть, что поверхность, покрытая растительностью, остывает и нагревается более плавно, чем, например, поверхность пустыни (так как теплоемкость больше)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e8-b78b-d902abd6c778" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81e8-b422-e2d744c27ae4" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Высоты</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8125-ad2d-e296ceabcded" class="">Во-первых, температура в пределах тропосферы понижается с высотой, что объясняет наличие высотной поясности и более холодный климат горных областей относительно окружающей местности.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8170-abfc-d25210f9dc6e" class="">Во-вторых, воздушные массы, поднимаясь по склонам гор и охлаждаясь, обуславливают выпадение большого числа осадков на подветренном склоне. Затем, перевалившись через горный хребет, воздух спускается и, нагреваясь, становится суше. Сухой ветер дующий с гор называют <strong><span style="border-bottom:0.05em solid">Фён</span></strong>. В целом это явление получило название <strong><span style="border-bottom:0.05em solid">дождевой тени</span></strong>.</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81e0-8922-c75fa82c75d3" class="image"><a href="Untitled%2010.png"><img style="width:528px" src="Untitled%2010.png"/></a><figcaption>Дождевая тень хребта Эльбурс (Иран, южный берег Каспия)</figcaption></figure></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ca-bf0a-f4f2b1086dc6" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81fa-9dad-d3f66cfa72e6" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">Сила ветра</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f0-b70b-d1a61a26baab" class="">Неровности земной поверхности препятствуют возникновению сильных ветров. В частности, над морями и океанами (а также над крупными озёрами/водохранилищами) ветер при одинаковых условиях будет сильнее, чем над сушей.</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81b5-88ed-d55234c3cf8e" class="image"><a href="Untitled%2011.png"><img style="width:624px" src="Untitled%2011.png"/></a><figcaption>Разница в скорости ветра над морем и над сушей примерно в 3-5 раз (Северное побережье ЮА, сайт windy.com)</figcaption></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818c-8816-fc6d36d667bf" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-8199-ab18-f515e4afa1f7" class="">4. Характеристики климата</h3></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b6-aea2-d9493d336bfe" class="numbered-list" start="1"><li>Сумма активных температур</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-819f-bbab-d175a7210737" class="numbered-list" start="2"><li>Ход температур (как средних, так и максимумов/минимумов)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-819a-88a3-f47622ff1fd2" class="numbered-list" start="3"><li>Среднегодовая сумма осадков</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81af-9517-e1b3ed4ebe58" class="numbered-list" start="4"><li>Распределение осадков по сезонам (а также преобладающий тип осадков)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b7-99e6-d9e9af27754d" class="numbered-list" start="5"><li>Коэффициент увлажнения</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8134-8750-c802c7a01596" class="numbered-list" start="6"><li>Облачность</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-814a-bc4b-eed049663baa" class="numbered-list" start="7"><li>Направление и сила преобладающих ветров</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8171-a526-c9dc208d2fa3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fc-91a3-df100e657882" class="">Некоторые характеристики климата могут рассматриваться как <strong><span style="border-bottom:0.05em solid">агроклиматические ресурсы</span></strong>. Также климат может служить как благоприятным фактором, так и препятствием в различных сферах хозяйственной деятельности человека (не только в с/х, но и в промышленности, и даже в сфере услуг) <em><strong>(Примеры?)</strong></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8105-bc35-c7f4a6e4c2ab" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8157-9c46-e01e2568b10b" class="">
+</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1c73e57c-5871-8127-a6a2-f325eac81067"><div style="font-size:1.5em"><span class="icon">🔥</span></div><div style="width:100%">Существует две основных классификации типов климата - <strong><span style="border-bottom:0.05em solid">классификация Алисова</span></strong> и <strong><span style="border-bottom:0.05em solid">классификация Кёппена (Кёппена-Гейгера)</span></strong></div></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8110-be6e-e871860efdf6" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-81bb-a3ea-ec3690ea43bb" class="">5. Классификация Алисова</h3></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8116-8ec1-fe2bbb90ab54" class="">Предложена в 1936 году, впоследствии дорабатывалась.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8191-b160-ccf0dfe7cd1d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8133-92bb-d9a5a3c842fa" class="">Алисов выделяет семь основных климатических зон (экваториальную, две тропических, две умеренных и две полярных), а также переходные - две субэкваториальные, две субтропических, субарктическую и субантарктическую. Границы зон определяются по положению климатических фронтов. Над основными зонами круглый год господствует только один тип воздушных масс (то есть, например, умеренная зона находится между зимним положением арктического фронта и летним положением полярного). В переходных зонах летом господствует более южная воздушная масса, а зимой - более северная.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8176-bba5-e389a2f8f6a1" class="">Внутри этих 13 зон выделяются подтипы (в зависимости от распределения осадков. Например, в пределах умеренного климата выделяется морской, умеренно-континентальный, континентальный, резко континентальный и муссонный).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810e-b12d-cd5e6d0678a3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81bb-ace2-dbf1ce35a355" class="">Простая схема (для первого знакомства):</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8127-a2a2-e57183526ff5" class="image" style="text-align:left"><a href="Untitled%2012.png"><img style="width:624px" src="Untitled%2012.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-815c-948b-c1d055297f3e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8124-8482-e19ead7b963c" class="">Усложненная схема (полная классификация):</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81fe-9794-c3ded43ee5bc" class="image"><a href="Untitled%2013.png"><img style="width:960px" src="Untitled%2013.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816f-b921-dfa472cc2b11" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818e-b521-fba424038cb4" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-8144-a5be-d3470b75188b" class="">6. Классификация Кёппена</h3></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8182-8f0d-e41ecdb496b3" class="">Предложена в 1900 году, впоследствии дорабатывалась.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819c-b121-cd8da966088f" class="">Классификация Кёппена не привязывается к циркуляции атмосферы, изначально основана на предположении, что лучшей характеристикой климата является набор видов растений, произрастающих на данной территории.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8158-8209-cf4f269ff401" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81fc-ab9d-cc5961b65bde" class="">Кёппен выделяет пять основных типов климата:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e0-b395-d81ef519e48c" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">A (тропический)</span></strong> - высокие температуры круглый год и много осадков</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-816d-a523-cb3d89ede67b" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">B (сухой)</span></strong> - засушливые территории</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81bb-93df-fe8d3a28eb7f" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">C (умеренный</span></strong>. <em>Словом “умеренный” у Кёппена и Алисова обозначаются абсолютно разные вещи</em>) - небольшая годовая амплитуда температур и полное отсутствие снежного покрова</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81d6-b907-ea3fecca445e" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">D (холодный или континентальный)</span></strong> - выраженная сезонность, образование снежного покрова зимой</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-819d-bc18-f561d7e8575d" class="bulleted-list"><li style="list-style-type:disc"><strong>E (полярный)</strong> - Постоянный снежный покров, среднегодовой максимум температуры ниже +10<strong>°С</strong></li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818a-8142-cdf5bdd80abf" class="">Внутри этих пяти типов выделяются подтипы, обозначаемые двухбуквенными или трехбуквенными кодами. Вторая буква отражает распределение осадков (везде кроме типа E), а третья - сумму активных температур.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8189-886f-f115d1f24c76" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8175-8761-d552ab844e06" class="">Ниже представлена мировая карта типов климата по Кёппену и подробное описание каждого типа климата. Запоминать буквенные коды не требуется (тем более их система в поясах C и D достаточно запутанная, а границы очень расплывчатые), действительно важно - научиться для любой точки земной поверхности примерно представлять ее климатограмму.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c1-a11a-d4cf170252b4" class=""><em>Все климатограммы взяты с сайта </em><em><a href="https://www.klimadiagramme.de/">https://www.klimadiagramme.de/</a></em><em><br/></em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81bc-9908-d746f6dc3241" class=""><em>Важный момент: по климатограмме, как правило, можно легко определить, принадлежит она южному или северному полушарию. Если месяцы внизу подписаны начиная с Июля (J A S O N …), то перед нами климатограмма точки в южном полушарии. Если же месяцы подписаны начиная с января (J F M A M …) или числами от 1 до 12, перед нами климатограмма точки в северном полушарии.</em></p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81a0-94dd-cad0b66f3fdc" class="image"><a href="Untitled%2014.png"><img style="width:948.727294921875px" src="Untitled%2014.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e0-a58c-f25df04131a2" class=""><strong><span style="border-bottom:0.05em solid">В группе A:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8131-b198-feef86fe185e" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Af - тропический влажный<br/></span></strong>Околонулевая годовая амплитуда температур, ОЧЕНЬ много осадков<strong><span style="border-bottom:0.05em solid"><br/></span></strong>Север Южной Америки, Центральная Америка, Экваториальная Африка (кроме восточного побережья), Зондские острова, Новая Гвинея и прилежащие территории<br/></li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81e1-8326-eb57412bf501" class="image" style="text-align:left"><a href="Untitled%2015.png"><img style="width:288px" src="Untitled%2015.png"/></a><figcaption>Бразилия</figcaption></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8111-b4b2-ef7ceedc5af0" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-817c-bb13-f866632584d4" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Am - тропический муссонный<br/></span></strong>Отличается от Af наличием сезонности осадков (один сухой сезон, так как муссон меняет направление два раза в год)<br/>Отдельные районы в приэкваториальной Африке, на севере Южной Америки, во Флориде и окрестностях, в Южной и Юго-Восточной Азии, на севере Австралии<strong><span style="border-bottom:0.05em solid"><br/></span></strong><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81e1-b7b5-ebc453b3cb8d" class="image" style="text-align:left"><a href="Untitled%2016.png"><img style="width:336px" src="Untitled%2016.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81ef-8889-fffa676cdc0a" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">As и Aw - тропический саванн</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e2-8322-f8dcc98312b7" class="">s - сухой сезон летом</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8141-9809-d076d42ba2b2" class="">w - сухой сезон зимой или два сезона дождей весной и осенью</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8128-88b9-f06556eeac87" class="">годовая сумма осадков все еще достаточно велика.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8130-809e-e0ed808e937a" class="">Обширные районы в приэкваториальной Африке, на севере Южной Америки, во Флориде и окрестностях, в Южной и Юго-Восточной Азии, на севере Австралии</p></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-81ee-a809-f5940c985431" class="column-list"><div style="display:contents" dir="auto"><div id="1c73e57c-5871-815c-b612-e71549a662fc" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-819e-b1bb-c5b6a7ea48df" class="image" style="text-align:right"><a href="Untitled%2017.png"><img style="width:288px" src="Untitled%2017.png"/></a><figcaption>ЦАР</figcaption></figure></div></div></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-81b1-9bfe-c6d3c659603a" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8101-ac51-cf028a78db17" class="image" style="text-align:center"><a href="Untitled%2018.png"><img style="width:288px" src="Untitled%2018.png"/></a><figcaption>Камерун</figcaption></figure></div></div></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-817b-bff9-d8f730085161" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81f0-afdb-e2261ff0ebf8" class="image"><a href="Untitled%2019.png"><img style="width:288px" src="Untitled%2019.png"/></a><figcaption>Кения</figcaption></figure></div></div></div></div></div></li></ol></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ad-b7a4-c3014f47ea1c" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81db-beb7-f943fc0cca11" class=""><strong><span style="border-bottom:0.05em solid">В группе B:</span></strong><br/>Вторая буква бывает:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-819e-9f8a-cff75fd75977" class="bulleted-list"><li style="list-style-type:disc">W - пустыни</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e1-b9a3-ed9d31cdac79" class="bulleted-list"><li style="list-style-type:disc">S - полупустыни</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a6-a4a6-d2e72c94dbfb" class="">Третья буква:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81b5-aefe-fc50e4411485" class="bulleted-list"><li style="list-style-type:disc">h - жаркий (тропические пустыни)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-813e-b67b-e2b69b422b76" class="bulleted-list"><li style="list-style-type:disc">k - холодный (пустыни умеренного пояса)</li></ul></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-818a-93ed-e88fd0d41757" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">BWh - пустынный жаркий.<br/></span></strong>ОЧЕНЬ мало осадков<strong><span style="border-bottom:0.05em solid"><br/></span></strong></li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81b5-b41f-fb3c1d1918f8" class="image" style="text-align:left"><a href="Untitled%2020.png"><img style="width:288px" src="Untitled%2020.png"/></a><figcaption>Ливия</figcaption></figure></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81f0-8899-d9cea034e307" class="numbered-list" start="5"><li><strong><span style="border-bottom:0.05em solid">BWk - пустынный холодный<br/></span></strong>Осадков чуть больше, чем в BWh, но все равно немного. Годовая амплитуда температур значительна, средняя температура самого холодного месяца близка к нулю<strong><span style="border-bottom:0.05em solid"><br/></span></strong></li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-810c-aa5c-e79b78bb04b2" class="image" style="text-align:left"><a href="Untitled%2021.png"><img style="width:288px" src="Untitled%2021.png"/></a><figcaption>Туркменистан</figcaption></figure></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-813e-9831-d59ab6e8d48b" class="numbered-list" start="6"><li><strong><span style="border-bottom:0.05em solid">BSh - полупустынный жаркий<br/></span></strong>Окаймляет узкой полосой тропические пустыни. Чуть больше осадков, чем в BWh</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-814f-8fe7-eb5936d5b4ec" class="numbered-list" start="7"><li><strong><span style="border-bottom:0.05em solid">BSk - полупустынный холодный<br/></span></strong>Побольше осадков, чем в пустынном климате. Возможна отрицательная средняя температура самого холодного месяца</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d7-92da-f04b4e151f23" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e2-9bad-cb813a838655" class=""><strong><span style="border-bottom:0.05em solid">В группе C:</span></strong><br/>Вторая буква:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e3-90f3-c833969fbf70" class="bulleted-list"><li style="list-style-type:disc">w - ярко выражен сухой сезон зимой</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-814a-bfd0-e33f21cf9270" class="bulleted-list"><li style="list-style-type:disc">s - ярко выражен сухой сезон летом</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8119-aef6-f4f72ce9e764" class="bulleted-list"><li style="list-style-type:disc">f - отсутствие ярко выраженного сухого сезона</li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81cc-b7f3-c2be6522b982" class="">Третья буква:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-810b-a96b-c450223e96f7" class="bulleted-list"><li style="list-style-type:disc">a - жаркое лето</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a3-958b-d717147621da" class="bulleted-list"><li style="list-style-type:disc">b - теплое лето</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a8-8a00-e59f921bebd1" class="bulleted-list"><li style="list-style-type:disc">c - холодное лето</li></ul></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8193-89db-ff9e055f6a42" class="numbered-list" start="8"><li><strong><span style="border-bottom:0.05em solid">Csa, Csb, Csc - средиземноморский<br/></span></strong>Сухое лето. Тёплая и дождливая зима.<br/>Средиземноморье, Калифорния, Центральные районы ЮАР, Юго-Западная Австралия</li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81d0-b9cf-d4cb4ae1e287" class="image" style="text-align:left"><a href="Untitled%2022.png"><img style="width:336px" src="Untitled%2022.png"/></a><figcaption>о. Крит</figcaption></figure></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8150-9e6f-d2def22e3b50" class="numbered-list" start="9"><li><strong><span style="border-bottom:0.05em solid">Cwa, Cfa - океанический<br/></span></strong>Летом больше осадков, чем зимой, но в целом их много весь год.<br/>Восточные побережья материков в южном полушарии, Юг Китая<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81d6-8b47-f4caf97c16a2" class="image"><a href="Untitled%2023.png"><img style="width:336px" src="Untitled%2023.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-810e-9ebc-de949a1a30e3" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81e7-9e3a-e1e9dd6a3874" class="numbered-list" start="10"><li><strong><span style="border-bottom:0.05em solid">Сwb, Cfb - морской<br/></span></strong>Влажно весь год. Зимой осадков побольше, чем летом. Не бывает ни жарко, ни холодно, амплитуда температур мала<br/>Западная Европа</li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8143-a761-d2f500a4d6cf" class="image" style="text-align:left"><a href="Untitled%2024.png"><img style="width:288px" src="Untitled%2024.png"/></a><figcaption>Ирландия</figcaption></figure></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81a2-b561-e6f99a3d3e16" class="numbered-list" start="11"><li><strong><span style="border-bottom:0.05em solid">Cwc, Cfc - субарктический без перехода через ноль<br/>Похож на морской, но температура самого холодного месяца близка к нулю.<br/>Достаточно редкий тип.</span></strong><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8159-96d7-e43a3f4f41b0" class="image"><a href="Untitled%2025.png"><img style="width:288px" src="Untitled%2025.png"/></a><figcaption>Норвегия</figcaption></figure></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8117-be4b-e084d331863f" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8146-8693-ee780a7d4e01" class="">В группе D:<br/>Вторая буква - такие же варианты, как в зоне С.<br/>Третья буква - такие же варианты, как в зоне С, плюс буква d - очень холодная зима<div class="indented"><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8146-9c8e-cf5f55705883" class="">Климаты группы D практически не представлены в южном полушарии ввиду отсутствия больших массивов суши на 50-60-ых параллелях ю.ш.</p></div></div></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81d2-a911-f7e3f4fffe58" class="numbered-list" start="9"><li>Dw_ - аналоги умеренного муссонного у Алисова</li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8183-96ee-d4a10043223e" class="image" style="text-align:left"><a href="Untitled%2026.png"><img style="width:336px" src="Untitled%2026.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8107-9aee-f61705201c9c" class="numbered-list" start="10"><li>Dfa, Dfb - аналоги умеренного умеренно-континентального у Алисова<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-810a-ab7a-dbf1e4663383" class="image"><a href="Untitled%2027.png"><img style="width:336px" src="Untitled%2027.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-811e-a68f-fec8d41181ed" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81ce-8100-cb31e3711ad1" class="numbered-list" start="11"><li>Dfc, Dfd - умеренный континентальный и резко-континентальный, а также субарктический у Алисова<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81af-acc7-c4c488162886" class="image"><a href="Untitled%2028.png"><img style="width:336px" src="Untitled%2028.png"/></a></figure></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8109-8d86-dacd0b04bb64" class="numbered-list" start="12"><li>Dsa, Dsb - специфичный климат, характерный для Средней и Передней Азии, а также некоторых районов США (Аризона, Юта, Айдахо).<div style="display:contents" dir="auto"><p id="1c73e57c-5871-8177-9381-f37a57d8af19" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8104-86fa-cfd336a7da7d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818e-8dd5-d37c58a18029" class="">В группе E:<br/>Вторая буква:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f4-af69-f2506c90b61f" class="bulleted-list"><li style="list-style-type:disc">T - тундра</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81de-8b3c-f3ca72d0377c" class="bulleted-list"><li style="list-style-type:disc">F - всегда ниже нуля<br/></li></ul></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b4-8cbe-d6f862cc2f92" class="numbered-list" start="13"><li>ET. Распространен в прибрежных районах Гренландии и севера Канады, а также на Севере Якутии, Чукотки и Красноярского края<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8188-a760-eee6e98f28fb" class="image"><a href="Untitled%2029.png"><img style="width:336px" src="Untitled%2029.png"/></a></figure></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8195-9e58-fa7d7dd10775" class="numbered-list" start="14"><li>EF - в нём нет постоянно обитаемых населенных пунктов. Полярные станции.<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-814c-860b-e21746ac03f2" class="image"><a href="Untitled%2030.png"><img style="width:288px" src="Untitled%2030.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ac-89f7-eed7fdbe1a8e" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8122-9512-cd0e47fbd9d7" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-8122-8280-c1cc43dad453" class="">7.Карты и явления, полезные для запоминания типов климата</h3></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81dd-974e-f7563368ccb0" class="numbered-list" start="1"><li>Среднегодовое количество осадков</li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81bb-83cc-d5b40a170f78" class="image"><a href="Untitled%2031.png"><img style="width:1164px" src="Untitled%2031.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-816c-a73a-f7e6e81ea3eb" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8144-a86b-cf1391eb7fdd" class="numbered-list" start="2"><li>Распределение осадков в течение года</li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-817f-918e-c7796fcb6074" class="image"><a href="Untitled.jpeg"><img style="width:864px" src="Untitled.jpeg"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-811d-9cbe-e6e6b54a3105" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8117-828b-d25f8a592810" class="numbered-list" start="3"><li>Средняя температура июля<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81e5-b9a3-d602660243ea" class="image"><a href="Untitled%2032.png"><img style="width:1104px" src="Untitled%2032.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-813c-abd9-cd6d7c648f36" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a9-a3f0-d7fc82cf08e0" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-812a-bf24-d3a8a409e374" class="numbered-list" start="4"><li>Средняя температура января<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81fc-8bc3-caaa12c35a85" class="image"><a href="Untitled%2033.png"><img style="width:920.70458984375px" src="Untitled%2033.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8199-9368-d1ee75e321a9" class="">
+</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8166-adb7-cd00dd7f9abd" class="numbered-list" start="5"><li>Суммарная солнечная радиация</li></ol></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-818e-adb1-f16ca0424259" class="image"><a href="Untitled%2034.png"><img style="width:912px" src="Untitled%2034.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-817c-b96a-cf3cabe7a08c" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-813a-801f-c154fe42b8fd" class="numbered-list" start="6"><li>Забавное:<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81eb-852f-ebbc8f515c1a" class="image"><a href="Untitled%2035.png"><img style="width:432px" src="Untitled%2035.png"/></a><figcaption>Сравнение климата разных районов Австралии с территориями с других континентов. Для запоминания распределения разных типов климата в мире может быть полезно порисовать такие же карты для других материков.</figcaption></figure></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8179-a2e4-eb03e68cccea" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8144-b2ec-f5dc782ab95d" class="">
+</p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8154-9867-e39e1415b721" class="numbered-list" start="7"><li><strong><span style="border-bottom:0.05em solid">Типы рек по режиму стока</span></strong><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b3-a4bb-f06a542e9061" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8157-8a07-ef96d12140a7" class="">“Реки есть продукт климата” - А. И. Воейков</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81f0-909f-d752225ca967" class="image"><a href="Untitled%2036.png"><img style="width:816px" src="Untitled%2036.png"/></a></figure></div></li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81b9-ab57-d344216be175" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-819a-9bde-de4047f55631" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="1c73e57c-5871-817c-be9f-e5e517582318" class="">8. Рельеф, макросклоны, высотная поясность</h3></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f4-bfea-c9c0857b2970" class=""><strong><span style="border-bottom:0.05em solid">Кавказ:</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-818c-af99-de154fd7882a" class="image" style="text-align:left"><a href="Untitled%2037.png"><img style="width:672px" src="Untitled%2037.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c1-8423-f4ce603ec941" class="">Большой Кавказ является орографическим барьером, разделяющим зоны субтропического и умеренного климата. При этом границы зон высотной поясности на Кавказе практически горизонтальны, а набор этих зон на Северном и Южном склонах практически совпадает.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8168-b184-c942e2784968" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81a4-8e16-eb2e3fd2a0ff" class=""><strong><span style="border-bottom:0.05em solid">Алтай</span></strong>:</p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8177-a79b-fde6d6ccf3da" class="image" style="text-align:left"><a href="Untitled%2038.png"><img style="width:528px" src="Untitled%2038.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81ac-95a1-c52ae1797a43" class="">На картинке слева Северный склон Алтая, а справа - южный.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8152-b57e-f43f5bcc335d" class="">Как северный, так и южный склон Алтая находятся в зоне умеренного климата (по Алисову), но на самом деле их климат очень сильно отличается:</p></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-81ce-8a65-c5b6365afe0a" class="column-list"><div style="display:contents" dir="auto"><div id="1c73e57c-5871-812e-ab97-c9cdf7019e6c" style="width:43.75%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81ee-88d1-ffe22f50392f" class="image"><a href="Untitled%2039.png"><img style="width:394.93182373046875px" src="Untitled%2039.png"/></a><figcaption>Климатограмма Барнаула, северный макросклон Алтая. Коэффициент увлажнения круглый год больше единицы.</figcaption></figure></div></div></div><div style="display:contents" dir="auto"><div id="1c73e57c-5871-81ee-af0e-f6395068a58e" style="width:56.25%" class="column"><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81a0-a973-ff0c71dc2d34" class="image"><a href="Untitled%2040.png"><img style="width:384px" src="Untitled%2040.png"/></a><figcaption>Климатограмма города Улгий в Монголии, Южный макросклон Алтая. Осадков ГОРАЗДО меньше, так как влажные воздушные массы с Атлантического и Северного Ледовитого океанов сюда не доходят.</figcaption></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f6-ba36-d3957d74bbe7" class="">Климатические различия обуславливают совершенно разный набор природных зон на северном и южном склонах Алтая. Например, пояс темнохвойной тайги представлен только на северном макросклоне, а на южном его место занимают лиственничные леса (так как лиственницам нужно гораздо меньше влаги, чем елям и пихтам). Граница нивально-гольцового пояса на северном склоне находится гораздо ниже, чем на южном. Это объясняется бОльшим количеством осадков (в зоне аккумуляции ледники накапливают больше льда, а значит могут продвинуться гораздо ниже до того, как полностью растают).</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81f3-b8b6-f8fb97794fda" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-818d-aaa9-f6deb9fe0afa" class=""><strong><span style="border-bottom:0.05em solid">Урал:</span></strong></p></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8120-83c7-f61e462125d7" class="image"><a href="Untitled%2041.png"><img style="width:768px" src="Untitled%2041.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8109-98d9-c7da3e9c4bf9" class="">При анализе схем высотной поясности очень важно обращать внимание на пояс, лежащий у подножия гор. Это позволяет судить о том, на какой примерно широте расположена горная система. Так, например, на полярном Урале у подножия будут тундры, а на Южном Урале - лиственные леса или даже лесостепь.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8103-ad90-fac6582a92b6" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8104-b57d-deca6b00c727" class=""><strong><span style="border-bottom:0.05em solid">Список специфичных горных ландшатов:</span></strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8163-84f5-e3a3ca70de6a" class="numbered-list" start="1"><li><strong><span style="border-bottom:0.05em solid">Колла, Война-дега и Дега</span></strong> - нижний (жаркий), средний и верхний (прохладный с лугами и зарослями кустарников) высотные пояса на Эфиопском нагорье</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81e8-ad18-fe4584f422a1" class="numbered-list" start="2"><li><strong><span style="border-bottom:0.05em solid">Парамос</span></strong> - луга (отдаленно напоминающие альпийские) на Северо-западе Южной Америки (преимущественно в Колумбии). Осадков довольно много, большая суточная амплитуда температур (местами больше среднегодовой)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81b8-82ff-d353702ad2a5" class="numbered-list" start="3"><li><strong><span style="border-bottom:0.05em solid">Пуна</span></strong> - плоскогорья Южной Америки, расположенные между высокими горными хребтами. Тропический резко континентальный климат, мало осадков ⇒ высокогорные пустыни.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-81a7-ba12-f24ef46987b6" class="numbered-list" start="4"><li><strong><span style="border-bottom:0.05em solid">Халка </span></strong>- более влажная пуна (на восточных склонах). Используется для выпаса скота. Сезонно-влажный климат, большие суточные колебания температур. Тола = халка.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-819a-8036-d5109f93521d" class="numbered-list" start="5"><li><strong><span style="border-bottom:0.05em solid">Тераи </span></strong>- заболоченные древесно-кустарниковые заросли в Южных предгорьях Гималаев (Непал, Бутан, Индия, Пакистан).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c73e57c-5871-8155-ab90-cb9a0161a709" class="numbered-list" start="6"><li><strong><span style="border-bottom:0.05em solid">Арчовники </span></strong>- ксерофитные редколесья, заросли различных видов можжевельника. Растут на крутых склонах, потому имеют важное противоэрозионное значение. Распространены в горах Средней Азии и на Кавказе, встречаются в Крыму</li></ol></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81bb-8613-fae4c0d802d8" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-817d-8d3f-ec4f6db1e28d" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
